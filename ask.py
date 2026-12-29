@@ -1,91 +1,60 @@
-import json
-import os
+"""CLI entry point for asking grounded questions over the Harbourview University documents."""
+
+from __future__ import annotations
+
+import argparse
 import sys
-from pathlib import Path
 
-import numpy as np
-from dotenv import load_dotenv
-from openai import OpenAI
-from sentence_transformers import SentenceTransformer
-
-load_dotenv()
-
-ROOT = Path(__file__).parent
-DOCS, INDEX = ROOT / "documents", ROOT / "index.json"
-CHUNK, OVERLAP, TOP_K, MIN_SIM = 800, 150, 5, 0.25
-EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-LLM = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-CFG = [CHUNK, OVERLAP, EMBED_MODEL]  # if these change, the index is rebuilt
-IDK = "I don't know. The documents do not cover this."
-
-SYSTEM = """Answer the question using ONLY the document chunks provided.
-Cite only the chunk IDs whose text directly supports your answer.
-If the chunks do not contain the answer, return an empty citations list.
-Reply with JSON only: {"answer": "<text>", "citations": ["<chunk_id>", ...]}"""
+import rag
 
 
-def split(text):
-    text = " ".join(text.split())
-    pieces = (text[i:i + CHUNK] for i in range(0, max(len(text) - OVERLAP, 1), CHUNK - OVERLAP))
-    return [p for p in pieces if p]
-
-
-def build_index(model):
-    records = []
-    for path in sorted(DOCS.rglob("*")):
-        if path.suffix in {".md", ".txt"}:
-            for n, text in enumerate(split(path.read_text(encoding="utf-8")), 1):
-                records.append({"source": path.name, "chunk_id": f"{path.stem}-{n:02d}", "text": text})
-    vecs = model.encode([r["text"] for r in records], normalize_embeddings=True)
-    INDEX.write_text(json.dumps({"cfg": CFG, "records": records, "vectors": vecs.tolist()}))
-    print(f"Indexed {len(records)} chunks from {DOCS.name}/", file=sys.stderr)
-    return records, vecs
-
-
-def load_index(model):
-    if INDEX.exists():
-        data = json.loads(INDEX.read_text())
-        if data["cfg"] == CFG:
-            return data["records"], np.array(data["vectors"])
-    return build_index(model)  # first run, or settings changed
-
-
-def ask(question, records, vecs, model, client):
-    scores = vecs @ model.encode(question, normalize_embeddings=True)
-    top = np.argsort(scores)[::-1][:TOP_K]
-    if scores[top[0]] < MIN_SIM:
-        return IDK, []
-
-    chunks = {records[i]["chunk_id"]: records[i] for i in top}
-    context = "\n\n".join(f"[{cid}]\n{r['text']}" for cid, r in chunks.items())
-    resp = client.chat.completions.create(
-        model=LLM,
-        temperature=0,
-        response_format={"type": "json_object"},
-        messages=[
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"CHUNKS:\n{context}\n\nQUESTION: {question}"},
-        ],
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Ask questions about Harbourview University documents using RAG from scratch."
     )
-    out = json.loads(resp.choices[0].message.content)
-    cited = [chunks[str(c)] for c in dict.fromkeys(out.get("citations", [])) if str(c) in chunks]
-    return (out["answer"], cited) if cited else (IDK, [])
+    parser.add_argument("question", nargs="?", help='Question to ask, e.g. "What is the attendance policy?"')
+    parser.add_argument("--rebuild", action="store_true", help="Rebuild index.json from documents/ (including PDFs).")
+    parser.add_argument("--k", type=int, default=rag.TOP_K, help=f"Number of chunks to retrieve (default: {rag.TOP_K}).")
+    parser.add_argument(
+        "--retriever",
+        choices=["dense", "bm25", "hybrid"],
+        default=rag.DEFAULT_RETRIEVER,
+        help=f"Retriever method (default: {rag.DEFAULT_RETRIEVER}).",
+    )
+    args = parser.parse_args()
 
+    if not args.rebuild and not args.question:
+        parser.error('Provide a question or use --rebuild. Example: uv run ask.py "What is the attendance policy?"')
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit('Usage: uv run ask.py "your question"')
-    if not os.getenv("GROQ_API_KEY"):
-        sys.exit("GROQ_API_KEY is missing. Add it to your .env file.")
+    try:
+        model = rag.load_embedding_model()
+        records, vectors = rag.load_index(model, force_rebuild=args.rebuild)
 
-    model = SentenceTransformer(EMBED_MODEL)
-    records, vecs = load_index(model)
-    client = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1")
+        if not args.question:
+            return
 
-    answer, cited = ask(sys.argv[1], records, vecs, model, client)
-    print(f"Answer: {answer}")
-    for r in cited:
-        print(f"- {r['source']} ({r['chunk_id']})")
+        client = rag.create_llm_client()
+        result = rag.answer_question(
+            args.question,
+            records,
+            vectors,
+            model,
+            client,
+            top_k=args.k,
+            retriever=args.retriever,
+        )
+
+        print(f"Answer: {result['answer']}")
+        if result["citations"]:
+            print("Citations:")
+            for item in result["citations"]:
+                print(f"- {rag.format_citation(item)}")
+        else:
+            print("Citations: None")
+
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

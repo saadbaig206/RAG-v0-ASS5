@@ -1,0 +1,172 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "retriever": "dense",
+  "top_k": 5,
+  "pricing_per_million_usd": {
+    "input": 0.33,
+    "cached_input": 0.17,
+    "output": 0.71,
+    "source": "https://groq.com/pricing"
+  },
+  "question_count": 10,
+  "averages": {
+    "input_tokens": 1249.9,
+    "cached_input_tokens": 179.2,
+    "output_tokens": 212.0,
+    "total_tokens": 1461.9,
+    "cost_usd": 0.00053432
+  },
+  "total_cost_usd": 0.00534315,
+  "rows": [
+    {
+      "id": "Q01",
+      "question": "What is the minimum attendance requirement, and what happens if a student's attendance is between 65% and 74%?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "01_attendance_policy.md (01_attendance_policy-01)",
+        "01_attendance_policy.md (01_attendance_policy-03)"
+      ],
+      "answer": "The minimum attendance requirement is 75% of scheduled lectures, labs and tutorials for each course. If a student’s attendance falls between 65% and 74%, they may apply to the Attendance Review Committee for condonation, submitting supporting documents and a PKR 2,000 fee; condonation can be granted at most twice during the degree program.",
+      "input_tokens": 1300,
+      "cached_input_tokens": 256,
+      "output_tokens": 369,
+      "total_tokens": 1669,
+      "cost_usd": 0.00065003
+    },
+    {
+      "id": "Q03",
+      "question": "What are the requirements to be placed on the Dean's Honor List?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "02_grading_and_gpa.md (02_grading_and_gpa-03)"
+      ],
+      "answer": "Students must complete at least 15 credit hours in a semester, achieve an SGPA of 3.70 or higher, and have no grade below B-.",
+      "input_tokens": 1327,
+      "cached_input_tokens": 256,
+      "output_tokens": 242,
+      "total_tokens": 1569,
+      "cost_usd": 0.00056877
+    },
+    {
+      "id": "Q09",
+      "question": "What is the tuition refund percentage if a student withdraws during week 2?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "05_tuition_fees_and_refunds.md (05_tuition_fees_and_refunds-03)"
+      ],
+      "answer": "50%",
+      "input_tokens": 1263,
+      "cached_input_tokens": 0,
+      "output_tokens": 167,
+      "total_tokens": 1430,
+      "cost_usd": 0.00053536
+    },
+    {
+      "id": "Q11",
+      "question": "What CGPA and annual credit hours are required to renew a merit scholarship?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "06_scholarships_and_financial_aid.md (06_scholarships_and_financial_aid-01)"
+      ],
+      "answer": "A CGPA of 3.50 or higher and at least 30 credit hours per academic year are required to renew a merit scholarship.",
+      "input_tokens": 1228,
+      "cached_input_tokens": 256,
+      "output_tokens": 213,
+      "total_tokens": 1441,
+      "cost_usd": 0.0005155100000000001
+    },
+    {
+      "id": "Q14",
+      "question": "How many books can an undergraduate student borrow from the library and for how long?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "08_library_rules.md (08_library_rules-01)"
+      ],
+      "answer": "An undergraduate student may borrow up to 5 books for a loan period of 14 days.",
+      "input_tokens": 1276,
+      "cached_input_tokens": 0,
+      "output_tokens": 218,
+      "total_tokens": 1494,
+      "cost_usd": 0.00057586
+    },
+    {
+      "id": "Q18",
+      "question": "How many credit hours are required to graduate with a Bachelor's degree and what is the maximum completion time?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "10_graduation_requirements.md (10_graduation_requirements-01)",
+        "10_graduation_requirements.md (10_graduation_requirements-02)"
+      ],
+      "answer": "A student must complete at least 130 credit hours and the program must be finished within six years of first registration.",
+      "input_tokens": 1262,
+      "cached_input_tokens": 256,
+      "output_tokens": 164,
+      "total_tokens": 1426,
+      "cost_usd": 0.00049194
+    },
+    {
+      "id": "Q19",
+      "question": "How many free black-and-white printed pages do students get per semester and how much does color printing cost?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "11_campus_services_addendum.pdf, p. 1 (11_campus_services_addendum-p1-02)"
+      ],
+      "answer": "Students receive 300 free black‑and‑white pages per semester, and color printing costs PKR 25 per page.",
+      "input_tokens": 1128,
+      "cached_input_tokens": 256,
+      "output_tokens": 208,
+      "total_tokens": 1336,
+      "cost_usd": 0.00047896000000000006
+    },
+    {
+      "id": "Q22",
+      "question": "What is the parking permit fee for student cars on campus and which parking lots are permitted?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "12_parking_and_shuttle_notice.pdf, p. 1 (12_parking_and_shuttle_notice-p1-01)"
+      ],
+      "answer": "The student car parking permit costs PKR 3,000 per semester, and it is valid only for Parking Lot B and Parking Lot C.",
+      "input_tokens": 1239,
+      "cached_input_tokens": 256,
+      "output_tokens": 194,
+      "total_tokens": 1433,
+      "cost_usd": 0.00050565
+    },
+    {
+      "id": "Q24",
+      "question": "How much is the semester shuttle pass and what are the first and last bus times?",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "12_parking_and_shuttle_notice.pdf, p. 2 (12_parking_and_shuttle_notice-p2-01)"
+      ],
+      "answer": "The semester shuttle pass costs PKR 4,000, the first bus departs at 7:00 AM, and the last bus departs campus at 8:30 PM.",
+      "input_tokens": 1337,
+      "cached_input_tokens": 256,
+      "output_tokens": 209,
+      "total_tokens": 1546,
+      "cost_usd": 0.00054864
+    },
+    {
+      "id": "U01",
+      "question": "What is the campus cafeteria meal plan price per semester?",
+      "answerable": false,
+      "refused": true,
+      "citations": [],
+      "answer": "I don't know based on the provided documents.",
+      "input_tokens": 1139,
+      "cached_input_tokens": 0,
+      "output_tokens": 136,
+      "total_tokens": 1275,
+      "cost_usd": 0.00047243000000000003
+    }
+  ]
+}

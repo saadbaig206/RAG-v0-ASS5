@@ -11,3 +11,9 @@ wheels/
 
 # Environment variables and secrets
 .env
+!.env.example
+
+# Generated local artifacts (keep index.json? See README; ignore temp files)
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,279 @@
+[
+  {
+    "id": "Q01",
+    "type": "direct",
+    "question": "What is the minimum attendance requirement in each enrolled course?",
+    "expected_answer": "Every student must attend at least 75% of scheduled lectures, labs, and tutorials in each enrolled course.",
+    "expected_sources": ["01_attendance_policy.md"],
+    "expected_chunk_ids": ["01_attendance_policy-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "type": "direct",
+    "question": "How many lab sessions can a student miss in a semester before failing the lab component?",
+    "expected_answer": "Missing more than two lab sessions in a semester means the student fails the lab component, regardless of overall attendance.",
+    "expected_sources": ["01_attendance_policy.md"],
+    "expected_chunk_ids": ["01_attendance_policy-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "type": "direct",
+    "question": "What are the requirements to be placed on the Dean's Honor List?",
+    "expected_answer": "Complete at least 15 credit hours in a semester with an SGPA of 3.70 or higher and no grade below B-.",
+    "expected_sources": ["02_grading_and_gpa.md"],
+    "expected_chunk_ids": ["02_grading_and_gpa-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "type": "direct",
+    "question": "What is the fee and deadline to request re-checking of a final examination script?",
+    "expected_answer": "Within seven days of results being announced, at a fee of PKR 1,500 per paper (refunded in full if a grade changes).",
+    "expected_sources": ["03_examinations_and_retakes.md"],
+    "expected_chunk_ids": ["03_examinations_and_retakes-04"],
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "type": "direct",
+    "question": "What similarity percentage triggers a manual plagiarism review on written assignments?",
+    "expected_answer": "A similarity score above 25% (excluding quotations and references) triggers a manual review by the instructor.",
+    "expected_sources": ["04_academic_integrity.md"],
+    "expected_chunk_ids": ["04_academic_integrity-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "type": "direct",
+    "question": "What is the tuition refund percentage if a student withdraws during week 2?",
+    "expected_answer": "50% of tuition is refunded if withdrawal is made during week 2.",
+    "expected_sources": ["05_tuition_fees_and_refunds.md"],
+    "expected_chunk_ids": ["05_tuition_fees_and_refunds-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "type": "direct",
+    "question": "How much are work-study students paid per hour and how many hours per week can they work?",
+    "expected_answer": "PKR 350 per hour, working up to 10 hours per week.",
+    "expected_sources": ["06_scholarships_and_financial_aid.md"],
+    "expected_chunk_ids": ["06_scholarships_and_financial_aid-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "type": "direct",
+    "question": "How many books can an undergraduate student borrow from the library and for how long?",
+    "expected_answer": "Up to 5 books for a loan period of 14 days.",
+    "expected_sources": ["08_library_rules.md"],
+    "expected_chunk_ids": ["08_library_rules-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "type": "direct",
+    "question": "How many free black-and-white printed pages do students get per semester and how much does color printing cost?",
+    "expected_answer": "300 free black-and-white pages per semester; color printing costs PKR 25 per page.",
+    "expected_sources": ["11_campus_services_addendum.pdf"],
+    "expected_pages": [1],
+    "expected_chunk_ids": ["11_campus_services_addendum-p1-02"],
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "type": "direct",
+    "question": "How many free counseling sessions can a student receive per semester and how far in advance must they cancel?",
+    "expected_answer": "Up to 6 free confidential counseling sessions per semester; cancellations must be made at least 24 hours in advance.",
+    "expected_sources": ["11_campus_services_addendum.pdf"],
+    "expected_pages": [2],
+    "expected_chunk_ids": ["11_campus_services_addendum-p2-01", "11_campus_services_addendum-p2-02"],
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "type": "exact_term",
+    "question": "What does the HVU-Secure Wi-Fi network require and how many devices can each student register?",
+    "expected_answer": "HVU-Secure uses portal credentials and supports up to three registered devices per student.",
+    "expected_sources": ["11_campus_services_addendum.pdf"],
+    "expected_pages": [1],
+    "expected_chunk_ids": ["11_campus_services_addendum-p1-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "type": "exact_term",
+    "question": "What is Extension 9111 used for and where are found items kept for 60 days?",
+    "expected_answer": "Extension 9111 is the 24/7 Campus Emergency Security Hotline; found items are held for 60 calendar days at the Security Office (Building A, Room 05).",
+    "expected_sources": ["11_campus_services_addendum.pdf"],
+    "expected_pages": [3],
+    "expected_chunk_ids": ["11_campus_services_addendum-p3-02"],
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "type": "exact_term",
+    "question": "Which office handles Extension 4420 and what is the Route 2 shuttle path?",
+    "expected_answer": "Extension 4420 is the Transport Office phone; Route 2 runs from North Station to Science Block.",
+    "expected_sources": ["12_parking_and_shuttle_notice.pdf"],
+    "expected_pages": [2],
+    "expected_chunk_ids": ["12_parking_and_shuttle_notice-p2-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q14",
+    "type": "exact_term",
+    "question": "What does a grade of W mean on a transcript and until which week can a student withdraw?",
+    "expected_answer": "W stands for a course withdrawal recorded on the transcript after add/drop until the end of week 10; it does not affect GPA.",
+    "expected_sources": ["09_course_registration_and_withdrawal.md"],
+    "expected_chunk_ids": ["09_course_registration_and_withdrawal-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q15",
+    "type": "exact_term",
+    "question": "What CGPA ranges define Summa Cum Laude, Magna Cum Laude, and Cum Laude?",
+    "expected_answer": "Summa Cum Laude: 3.90 or above; Magna Cum Laude: 3.70 to 3.89; Cum Laude: 3.50 to 3.69.",
+    "expected_sources": ["10_graduation_requirements.md"],
+    "expected_chunk_ids": ["10_graduation_requirements-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q16",
+    "type": "paraphrase",
+    "question": "Can I temporarily take a break from studying for a whole term without being dropped from my degree?",
+    "expected_answer": "Yes, a student may freeze one semester at a time (up to two semesters total) by applying before the end of week 4; frozen semesters do not count toward the maximum degree duration.",
+    "expected_sources": ["09_course_registration_and_withdrawal.md"],
+    "expected_chunk_ids": ["09_course_registration_and_withdrawal-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q17",
+    "type": "paraphrase",
+    "question": "If I use ChatGPT to write an essay and don't tell my teacher, how does the university classify that?",
+    "expected_answer": "Submitting AI-generated text or code as your own work without disclosure is treated as plagiarism, and AI tools may only be used where the course outline explicitly permits it.",
+    "expected_sources": ["04_academic_integrity.md"],
+    "expected_chunk_ids": ["04_academic_integrity-02"],
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "type": "paraphrase",
+    "question": "What happens if I am too sick to sit my end-of-term test?",
+    "expected_answer": "You can take a deferred final examination if you submit medical or other evidence to the Controller of Examinations within three working days; deferred exams are held in the first two weeks of the next semester.",
+    "expected_sources": ["03_examinations_and_retakes.md"],
+    "expected_chunk_ids": ["03_examinations_and_retakes-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "type": "paraphrase",
+    "question": "Am I allowed to keep a kettle or vape inside my dorm room, and what is the penalty if caught vaping?",
+    "expected_answer": "Cooking appliances and tobacco products are prohibited in hostels. Smoking or vaping inside the hostel results in an immediate fine of PKR 5,000.",
+    "expected_sources": ["07_hostel_rules.md"],
+    "expected_chunk_ids": ["07_hostel_rules-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "type": "paraphrase",
+    "question": "My vehicle got booted for parking improperly—how much do I pay to get it unlocked and where?",
+    "expected_answer": "The wheel clamp release fee is PKR 1,500, payable at the Finance Office.",
+    "expected_sources": ["12_parking_and_shuttle_notice.pdf"],
+    "expected_pages": [1],
+    "expected_chunk_ids": ["12_parking_and_shuttle_notice-p1-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "type": "multi_part",
+    "question": "If a student is on academic probation, what is their maximum credit hour load and can they make the Dean's Honor List that semester?",
+    "expected_answer": "A student on probation may take at most 12 credit hours per semester, so they cannot make the Dean's Honor List, which requires completing at least 15 credit hours with SGPA 3.70+.",
+    "expected_sources": ["02_grading_and_gpa.md"],
+    "expected_chunk_ids": ["02_grading_and_gpa-02", "02_grading_and_gpa-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q22",
+    "type": "multi_part",
+    "question": "What happens to both a student's merit scholarship and graduation honors if they commit a major academic integrity violation?",
+    "expected_answer": "Any financial aid is cancelled immediately upon a major academic integrity violation, and graduation honors are not awarded to any student with a major academic integrity violation.",
+    "expected_sources": ["06_scholarships_and_financial_aid.md", "10_graduation_requirements.md"],
+    "expected_chunk_ids": ["06_scholarships_and_financial_aid-04", "10_graduation_requirements-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q23",
+    "type": "multi_part",
+    "question": "If a student drops a course during week 2 and pays the tuition fine late by 5 days, what is their tuition refund percentage and late payment fine?",
+    "expected_answer": "Withdrawing during week 2 gives a 50% tuition refund; late payment incurs PKR 200 per day (PKR 1,000 for 5 days, capped at PKR 5,000).",
+    "expected_sources": ["05_tuition_fees_and_refunds.md"],
+    "expected_chunk_ids": ["05_tuition_fees_and_refunds-02", "05_tuition_fees_and_refunds-03"],
+    "answerable": true
+  },
+  {
+    "id": "Q24",
+    "type": "multi_part",
+    "question": "How does a student get a free semester shuttle pass, and what parking permit fee would they pay instead if they drive a car?",
+    "expected_answer": "Students on a 100% merit scholarship receive a free shuttle pass (otherwise PKR 4,000/semester). A student car parking permit costs PKR 3,000 per semester (Lot B and Lot C only).",
+    "expected_sources": ["12_parking_and_shuttle_notice.pdf"],
+    "expected_pages": [1, 2],
+    "expected_chunk_ids": ["12_parking_and_shuttle_notice-p1-01", "12_parking_and_shuttle_notice-p2-01"],
+    "answerable": true
+  },
+  {
+    "id": "Q25",
+    "type": "multi_part",
+    "question": "If a student's attendance falls to 70%, can they get condonation, and what fee must they pay? Also, how does excused absence affect the 75% calculation?",
+    "expected_answer": "Yes, between 65% and 74% students can apply for condonation with supporting documents and a PKR 2,000 fee (max twice per degree). Excused absences do not count toward the 75% calculation unless total absences exceed 40%.",
+    "expected_sources": ["01_attendance_policy.md"],
+    "expected_chunk_ids": ["01_attendance_policy-02", "01_attendance_policy-03"],
+    "answerable": true
+  },
+  {
+    "id": "U01",
+    "type": "must_refuse",
+    "question": "What is the campus cafeteria meal plan price per semester?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_sources": [],
+    "expected_chunk_ids": [],
+    "answerable": false
+  },
+  {
+    "id": "U02",
+    "type": "must_refuse",
+    "question": "What is the university's policy on flying personal drones over campus buildings?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_sources": [],
+    "expected_chunk_ids": [],
+    "answerable": false
+  },
+  {
+    "id": "U03",
+    "type": "must_refuse",
+    "question": "Do graduated alumni receive a discount on the campus gym membership?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_sources": [],
+    "expected_chunk_ids": [],
+    "answerable": false
+  },
+  {
+    "id": "U04",
+    "type": "must_refuse",
+    "question": "How much does on-campus daycare cost for children of graduate students?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_sources": [],
+    "expected_chunk_ids": [],
+    "answerable": false
+  },
+  {
+    "id": "U05",
+    "type": "must_refuse",
+    "question": "What is the salary of a tenured associate professor at Harbourview University?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_sources": [],
+    "expected_chunk_ids": [],
+    "answerable": false
+  }
+]

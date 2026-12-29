@@ -1,7 +1,7 @@
 [project]
 name = "assignment-05"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG from scratch over Harbourview University documents (Markdown, messy PDFs, dense/BM25/hybrid retrieval, exact citations, evaluation, cost tracking, Streamlit UI)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -10,4 +10,5 @@ dependencies = [
     "pypdf>=5.0.0",
     "python-dotenv>=1.0.1",
     "sentence-transformers>=3.0.0",
+    "streamlit>=1.69.0",
 ]

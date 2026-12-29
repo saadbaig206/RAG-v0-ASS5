@@ -1,0 +1,2635 @@
+{
+  "golden_file": "golden.json",
+  "k": 5,
+  "metric": "chunk-level Recall@5",
+  "change_v0_to_v1": "Retriever changed from dense cosine similarity (v0) to hybrid dense + BM25 Reciprocal Rank Fusion (v1).",
+  "chunk_size": 800,
+  "chunk_overlap": 150,
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "total_chunks": 46,
+  "golden_total": 30,
+  "golden_type_counts": {
+    "direct": 10,
+    "exact_term": 5,
+    "multi_part": 5,
+    "must_refuse": 5,
+    "paraphrase": 5
+  },
+  "answerable_count": 25,
+  "must_refuse_count": 5,
+  "best_run": "v0 (dense)",
+  "summaries": [
+    {
+      "label": "v0 (dense)",
+      "retriever": "dense",
+      "k": 5,
+      "total_answerable": 25,
+      "strict_all_chunk_hits": 24,
+      "recall_at_5": 0.98,
+      "mrr": 0.8667,
+      "by_type": {
+        "direct": {
+          "count": 10,
+          "recall_at_k": 1.0
+        },
+        "exact_term": {
+          "count": 5,
+          "recall_at_k": 1.0
+        },
+        "multi_part": {
+          "count": 5,
+          "recall_at_k": 0.9
+        },
+        "paraphrase": {
+          "count": 5,
+          "recall_at_k": 1.0
+        }
+      }
+    },
+    {
+      "label": "v1 (hybrid)",
+      "retriever": "hybrid",
+      "k": 5,
+      "total_answerable": 25,
+      "strict_all_chunk_hits": 24,
+      "recall_at_5": 0.96,
+      "mrr": 0.9,
+      "by_type": {
+        "direct": {
+          "count": 10,
+          "recall_at_k": 1.0
+        },
+        "exact_term": {
+          "count": 5,
+          "recall_at_k": 1.0
+        },
+        "multi_part": {
+          "count": 5,
+          "recall_at_k": 1.0
+        },
+        "paraphrase": {
+          "count": 5,
+          "recall_at_k": 0.8
+        }
+      }
+    },
+    {
+      "label": "bm25 (diag)",
+      "retriever": "bm25",
+      "k": 5,
+      "total_answerable": 25,
+      "strict_all_chunk_hits": 24,
+      "recall_at_5": 0.96,
+      "mrr": 0.9,
+      "by_type": {
+        "direct": {
+          "count": 10,
+          "recall_at_k": 1.0
+        },
+        "exact_term": {
+          "count": 5,
+          "recall_at_k": 1.0
+        },
+        "multi_part": {
+          "count": 5,
+          "recall_at_k": 1.0
+        },
+        "paraphrase": {
+          "count": 5,
+          "recall_at_k": 0.8
+        }
+      }
+    }
+  ],
+  "v0_details": [
+    {
+      "id": "Q01",
+      "type": "direct",
+      "question": "What is the minimum attendance requirement in each enrolled course?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-01"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.7226
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5648
+        },
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.5586
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5384
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.535
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "direct",
+      "question": "How many lab sessions can a student miss in a semester before failing the lab component?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-03"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.7046
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.5564
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.5349
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-02",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.5259
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.4826
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "direct",
+      "question": "What are the requirements to be placed on the Dean's Honor List?",
+      "expected_chunk_ids": [
+        "02_grading_and_gpa-03"
+      ],
+      "expected_sources": [
+        "02_grading_and_gpa.md"
+      ],
+      "found": [
+        "02_grading_and_gpa-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.5196
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4896
+        },
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4518
+        },
+        {
+          "chunk_id": "10_graduation_requirements-01",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4033
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-01",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.3949
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "direct",
+      "question": "What is the fee and deadline to request re-checking of a final examination script?",
+      "expected_chunk_ids": [
+        "03_examinations_and_retakes-04"
+      ],
+      "expected_sources": [
+        "03_examinations_and_retakes.md"
+      ],
+      "found": [
+        "03_examinations_and_retakes-04"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "03_examinations_and_retakes-04",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.8305
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-03",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.7124
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.5318
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.4657
+        },
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4407
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "direct",
+      "question": "What similarity percentage triggers a manual plagiarism review on written assignments?",
+      "expected_chunk_ids": [
+        "04_academic_integrity-03"
+      ],
+      "expected_sources": [
+        "04_academic_integrity.md"
+      ],
+      "found": [
+        "04_academic_integrity-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "04_academic_integrity-03",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.7145
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.4768
+        },
+        {
+          "chunk_id": "04_academic_integrity-02",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.4668
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-04",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.3226
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.2858
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "direct",
+      "question": "What is the tuition refund percentage if a student withdraws during week 2?",
+      "expected_chunk_ids": [
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "expected_sources": [
+        "05_tuition_fees_and_refunds.md"
+      ],
+      "found": [
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.6866
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.6559
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.4636
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-03",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.453
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.4501
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "direct",
+      "question": "How much are work-study students paid per hour and how many hours per week can they work?",
+      "expected_chunk_ids": [
+        "06_scholarships_and_financial_aid-03"
+      ],
+      "expected_sources": [
+        "06_scholarships_and_financial_aid.md"
+      ],
+      "found": [
+        "06_scholarships_and_financial_aid-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.6561
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-03",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.5796
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.3986
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.3802
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.3787
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "direct",
+      "question": "How many books can an undergraduate student borrow from the library and for how long?",
+      "expected_chunk_ids": [
+        "08_library_rules-01"
+      ],
+      "expected_sources": [
+        "08_library_rules.md"
+      ],
+      "found": [
+        "08_library_rules-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.7074
+        },
+        {
+          "chunk_id": "08_library_rules-02",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.5327
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.4778
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4774
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4304
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "direct",
+      "question": "How many free black-and-white printed pages do students get per semester and how much does color printing cost?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p1-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p1-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p1-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.492
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-03",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.4371
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.4154
+        },
+        {
+          "chunk_id": "08_library_rules-02",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.3867
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.3817
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "direct",
+      "question": "How many free counseling sessions can a student receive per semester and how far in advance must they cancel?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p2-01",
+        "11_campus_services_addendum-p2-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p2-01",
+        "11_campus_services_addendum-p2-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p2-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.7063
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p2-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.6718
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5622
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5569
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5504
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "exact_term",
+      "question": "What does the HVU-Secure Wi-Fi network require and how many devices can each student register?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p1-01"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p1-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p1-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.7626
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p1-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.5241
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.4535
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.4175
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.3491
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "exact_term",
+      "question": "What is Extension 9111 used for and where are found items kept for 60 days?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p3-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p3-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p3-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.5335
+        },
+        {
+          "chunk_id": "07_hostel_rules-04",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.2302
+        },
+        {
+          "chunk_id": "07_hostel_rules-03",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.2216
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p1-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.2042
+        },
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.191
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "exact_term",
+      "question": "Which office handles Extension 4420 and what is the Route 2 shuttle path?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p2-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 2,
+          "score": 0.4515
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p3-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.2287
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p1-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.2276
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p2-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.191
+        },
+        {
+          "chunk_id": "07_hostel_rules-01",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.1463
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "exact_term",
+      "question": "What does a grade of W mean on a transcript and until which week can a student withdraw?",
+      "expected_chunk_ids": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "expected_sources": [
+        "09_course_registration_and_withdrawal.md"
+      ],
+      "found": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.6813
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.5246
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.5019
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.4996
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4931
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "exact_term",
+      "question": "What CGPA ranges define Summa Cum Laude, Magna Cum Laude, and Cum Laude?",
+      "expected_chunk_ids": [
+        "10_graduation_requirements-03"
+      ],
+      "expected_sources": [
+        "10_graduation_requirements.md"
+      ],
+      "found": [
+        "10_graduation_requirements-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.5679
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.5224
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4916
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-01",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.4271
+        },
+        {
+          "chunk_id": "10_graduation_requirements-01",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.3254
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "paraphrase",
+      "question": "Can I temporarily take a break from studying for a whole term without being dropped from my degree?",
+      "expected_chunk_ids": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "expected_sources": [
+        "09_course_registration_and_withdrawal.md"
+      ],
+      "found": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5221
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4924
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4162
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.3878
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.3327
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "paraphrase",
+      "question": "If I use ChatGPT to write an essay and don't tell my teacher, how does the university classify that?",
+      "expected_chunk_ids": [
+        "04_academic_integrity-02"
+      ],
+      "expected_sources": [
+        "04_academic_integrity.md"
+      ],
+      "found": [
+        "04_academic_integrity-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "04_academic_integrity-02",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.4301
+        },
+        {
+          "chunk_id": "04_academic_integrity-03",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.3999
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.3746
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.3477
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-01",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.2989
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "type": "paraphrase",
+      "question": "What happens if I am too sick to sit my end-of-term test?",
+      "expected_chunk_ids": [
+        "03_examinations_and_retakes-03"
+      ],
+      "expected_sources": [
+        "03_examinations_and_retakes.md"
+      ],
+      "found": [
+        "03_examinations_and_retakes-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 3,
+      "top_k_chunks": [
+        {
+          "chunk_id": "03_examinations_and_retakes-02",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.3793
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.347
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-03",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.3413
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.3382
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.2999
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "type": "paraphrase",
+      "question": "Am I allowed to keep a kettle or vape inside my dorm room, and what is the penalty if caught vaping?",
+      "expected_chunk_ids": [
+        "07_hostel_rules-03"
+      ],
+      "expected_sources": [
+        "07_hostel_rules.md"
+      ],
+      "found": [
+        "07_hostel_rules-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "07_hostel_rules-03",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.5342
+        },
+        {
+          "chunk_id": "07_hostel_rules-04",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.4807
+        },
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.3678
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.3376
+        },
+        {
+          "chunk_id": "08_library_rules-04",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.3136
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "type": "paraphrase",
+      "question": "My vehicle got booted for parking improperly—how much do I pay to get it unlocked and where?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p1-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p1-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.4402
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-02",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.4138
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p2-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 2,
+          "score": 0.2761
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.2117
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.1977
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "type": "multi_part",
+      "question": "If a student is on academic probation, what is their maximum credit hour load and can they make the Dean's Honor List that semester?",
+      "expected_chunk_ids": [
+        "02_grading_and_gpa-02",
+        "02_grading_and_gpa-03"
+      ],
+      "expected_sources": [
+        "02_grading_and_gpa.md"
+      ],
+      "found": [
+        "02_grading_and_gpa-02",
+        "02_grading_and_gpa-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 3,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.7286
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.6954
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.6553
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.5717
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.5678
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "type": "multi_part",
+      "question": "What happens to both a student's merit scholarship and graduation honors if they commit a major academic integrity violation?",
+      "expected_chunk_ids": [
+        "06_scholarships_and_financial_aid-04",
+        "10_graduation_requirements-03"
+      ],
+      "expected_sources": [
+        "06_scholarships_and_financial_aid.md",
+        "10_graduation_requirements.md"
+      ],
+      "found": [
+        "10_graduation_requirements-03"
+      ],
+      "missing": [
+        "06_scholarships_and_financial_aid-04"
+      ],
+      "recall_at_k": 0.5,
+      "all_found": false,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.4898
+        },
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4578
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.4566
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.4462
+        },
+        {
+          "chunk_id": "04_academic_integrity-03",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.4244
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "type": "multi_part",
+      "question": "If a student drops a course during week 2 and pays the tuition fine late by 5 days, what is their tuition refund percentage and late payment fine?",
+      "expected_chunk_ids": [
+        "05_tuition_fees_and_refunds-02",
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "expected_sources": [
+        "05_tuition_fees_and_refunds.md"
+      ],
+      "found": [
+        "05_tuition_fees_and_refunds-02",
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.6443
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.6296
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.6073
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.5832
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.5178
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "type": "multi_part",
+      "question": "How does a student get a free semester shuttle pass, and what parking permit fee would they pay instead if they drive a car?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p1-01",
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p1-01",
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.6567
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p2-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 2,
+          "score": 0.5294
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.4519
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4464
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4376
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "type": "multi_part",
+      "question": "If a student's attendance falls to 70%, can they get condonation, and what fee must they pay? Also, how does excused absence affect the 75% calculation?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-02",
+        "01_attendance_policy-03"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-02",
+        "01_attendance_policy-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.6425
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.6271
+        },
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.5976
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.4508
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.4342
+        }
+      ]
+    }
+  ],
+  "v1_details": [
+    {
+      "id": "Q01",
+      "type": "direct",
+      "question": "What is the minimum attendance requirement in each enrolled course?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-01"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0303
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "direct",
+      "question": "How many lab sessions can a student miss in a semester before failing the lab component?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-03"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0313
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0302
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-02",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0301
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0298
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "direct",
+      "question": "What are the requirements to be placed on the Dean's Honor List?",
+      "expected_chunk_ids": [
+        "02_grading_and_gpa-03"
+      ],
+      "expected_sources": [
+        "02_grading_and_gpa.md"
+      ],
+      "found": [
+        "02_grading_and_gpa-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "10_graduation_requirements-01",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0318
+        },
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.03
+        },
+        {
+          "chunk_id": "10_graduation_requirements-04",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0294
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "direct",
+      "question": "What is the fee and deadline to request re-checking of a final examination script?",
+      "expected_chunk_ids": [
+        "03_examinations_and_retakes-04"
+      ],
+      "expected_sources": [
+        "03_examinations_and_retakes.md"
+      ],
+      "found": [
+        "03_examinations_and_retakes-04"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "03_examinations_and_retakes-04",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-03",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0315
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0315
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-02",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0305
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "direct",
+      "question": "What similarity percentage triggers a manual plagiarism review on written assignments?",
+      "expected_chunk_ids": [
+        "04_academic_integrity-03"
+      ],
+      "expected_sources": [
+        "04_academic_integrity.md"
+      ],
+      "found": [
+        "04_academic_integrity-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "04_academic_integrity-03",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "04_academic_integrity-02",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-01",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0296
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "direct",
+      "question": "What is the tuition refund percentage if a student withdraws during week 2?",
+      "expected_chunk_ids": [
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "expected_sources": [
+        "05_tuition_fees_and_refunds.md"
+      ],
+      "found": [
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0313
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0303
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-03",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0303
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "direct",
+      "question": "How much are work-study students paid per hour and how many hours per week can they work?",
+      "expected_chunk_ids": [
+        "06_scholarships_and_financial_aid-03"
+      ],
+      "expected_sources": [
+        "06_scholarships_and_financial_aid.md"
+      ],
+      "found": [
+        "06_scholarships_and_financial_aid-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0325
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-03",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0325
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0298
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "direct",
+      "question": "How many books can an undergraduate student borrow from the library and for how long?",
+      "expected_chunk_ids": [
+        "08_library_rules-01"
+      ],
+      "expected_sources": [
+        "08_library_rules.md"
+      ],
+      "found": [
+        "08_library_rules-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "08_library_rules-02",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0313
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0303
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0295
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "direct",
+      "question": "How many free black-and-white printed pages do students get per semester and how much does color printing cost?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p1-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p1-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p1-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0313
+        },
+        {
+          "chunk_id": "08_library_rules-02",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0312
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0296
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-03",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0291
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "direct",
+      "question": "How many free counseling sessions can a student receive per semester and how far in advance must they cancel?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p2-01",
+        "11_campus_services_addendum-p2-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p2-01",
+        "11_campus_services_addendum-p2-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p2-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p2-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0301
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0298
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0291
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "exact_term",
+      "question": "What does the HVU-Secure Wi-Fi network require and how many devices can each student register?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p1-01"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p1-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p1-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p1-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 1,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0306
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0306
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0304
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "exact_term",
+      "question": "What is Extension 9111 used for and where are found items kept for 60 days?",
+      "expected_chunk_ids": [
+        "11_campus_services_addendum-p3-02"
+      ],
+      "expected_sources": [
+        "11_campus_services_addendum.pdf"
+      ],
+      "found": [
+        "11_campus_services_addendum-p3-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "11_campus_services_addendum-p3-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "07_hostel_rules-04",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "08_library_rules-02",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0303
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p3-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.0302
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "exact_term",
+      "question": "Which office handles Extension 4420 and what is the Route 2 shuttle path?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p2-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 2,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p3-02",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-01",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.029
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.029
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p2-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 2,
+          "score": 0.0284
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "exact_term",
+      "question": "What does a grade of W mean on a transcript and until which week can a student withdraw?",
+      "expected_chunk_ids": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "expected_sources": [
+        "09_course_registration_and_withdrawal.md"
+      ],
+      "found": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-03",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0299
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "exact_term",
+      "question": "What CGPA ranges define Summa Cum Laude, Magna Cum Laude, and Cum Laude?",
+      "expected_chunk_ids": [
+        "10_graduation_requirements-03"
+      ],
+      "expected_sources": [
+        "10_graduation_requirements.md"
+      ],
+      "found": [
+        "10_graduation_requirements-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0315
+        },
+        {
+          "chunk_id": "10_graduation_requirements-01",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0303
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0294
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "paraphrase",
+      "question": "Can I temporarily take a break from studying for a whole term without being dropped from my degree?",
+      "expected_chunk_ids": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "expected_sources": [
+        "09_course_registration_and_withdrawal.md"
+      ],
+      "found": [
+        "09_course_registration_and_withdrawal-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.03
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0292
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0288
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "paraphrase",
+      "question": "If I use ChatGPT to write an essay and don't tell my teacher, how does the university classify that?",
+      "expected_chunk_ids": [
+        "04_academic_integrity-02"
+      ],
+      "expected_sources": [
+        "04_academic_integrity.md"
+      ],
+      "found": [
+        "04_academic_integrity-02"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "04_academic_integrity-02",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.0317
+        },
+        {
+          "chunk_id": "04_academic_integrity-03",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.0315
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0301
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.03
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "type": "paraphrase",
+      "question": "What happens if I am too sick to sit my end-of-term test?",
+      "expected_chunk_ids": [
+        "03_examinations_and_retakes-03"
+      ],
+      "expected_sources": [
+        "03_examinations_and_retakes.md"
+      ],
+      "found": [],
+      "missing": [
+        "03_examinations_and_retakes-03"
+      ],
+      "recall_at_k": 0.0,
+      "all_found": false,
+      "first_rank": null,
+      "top_k_chunks": [
+        {
+          "chunk_id": "03_examinations_and_retakes-01",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0303
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0297
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-04",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0292
+        },
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0292
+        },
+        {
+          "chunk_id": "03_examinations_and_retakes-02",
+          "source": "03_examinations_and_retakes.md",
+          "page": null,
+          "score": 0.0284
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "type": "paraphrase",
+      "question": "Am I allowed to keep a kettle or vape inside my dorm room, and what is the penalty if caught vaping?",
+      "expected_chunk_ids": [
+        "07_hostel_rules-03"
+      ],
+      "expected_sources": [
+        "07_hostel_rules.md"
+      ],
+      "found": [
+        "07_hostel_rules-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "07_hostel_rules-03",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "07_hostel_rules-04",
+          "source": "07_hostel_rules.md",
+          "page": null,
+          "score": 0.03
+        },
+        {
+          "chunk_id": "08_library_rules-01",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.0298
+        },
+        {
+          "chunk_id": "08_library_rules-03",
+          "source": "08_library_rules.md",
+          "page": null,
+          "score": 0.029
+        },
+        {
+          "chunk_id": "11_campus_services_addendum-p3-01",
+          "source": "11_campus_services_addendum.pdf",
+          "page": 3,
+          "score": 0.0284
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "type": "paraphrase",
+      "question": "My vehicle got booted for parking improperly—how much do I pay to get it unlocked and where?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p1-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p1-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.0325
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-02",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0305
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0288
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0286
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "type": "multi_part",
+      "question": "If a student is on academic probation, what is their maximum credit hour load and can they make the Dean's Honor List that semester?",
+      "expected_chunk_ids": [
+        "02_grading_and_gpa-02",
+        "02_grading_and_gpa-03"
+      ],
+      "expected_sources": [
+        "02_grading_and_gpa.md"
+      ],
+      "found": [
+        "02_grading_and_gpa-02",
+        "02_grading_and_gpa-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 2,
+      "top_k_chunks": [
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-01",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0325
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-03",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "02_grading_and_gpa-02",
+          "source": "02_grading_and_gpa.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0301
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "type": "multi_part",
+      "question": "What happens to both a student's merit scholarship and graduation honors if they commit a major academic integrity violation?",
+      "expected_chunk_ids": [
+        "06_scholarships_and_financial_aid-04",
+        "10_graduation_requirements-03"
+      ],
+      "expected_sources": [
+        "06_scholarships_and_financial_aid.md",
+        "10_graduation_requirements.md"
+      ],
+      "found": [
+        "06_scholarships_and_financial_aid-04",
+        "10_graduation_requirements-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "10_graduation_requirements-03",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "04_academic_integrity-01",
+          "source": "04_academic_integrity.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "10_graduation_requirements-02",
+          "source": "10_graduation_requirements.md",
+          "page": null,
+          "score": 0.0313
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-01",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "06_scholarships_and_financial_aid-04",
+          "source": "06_scholarships_and_financial_aid.md",
+          "page": null,
+          "score": 0.03
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "type": "multi_part",
+      "question": "If a student drops a course during week 2 and pays the tuition fine late by 5 days, what is their tuition refund percentage and late payment fine?",
+      "expected_chunk_ids": [
+        "05_tuition_fees_and_refunds-02",
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "expected_sources": [
+        "05_tuition_fees_and_refunds.md"
+      ],
+      "found": [
+        "05_tuition_fees_and_refunds-02",
+        "05_tuition_fees_and_refunds-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-03",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.032
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0308
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-02",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0306
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "type": "multi_part",
+      "question": "How does a student get a free semester shuttle pass, and what parking permit fee would they pay instead if they drive a car?",
+      "expected_chunk_ids": [
+        "12_parking_and_shuttle_notice-p1-01",
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "expected_sources": [
+        "12_parking_and_shuttle_notice.pdf"
+      ],
+      "found": [
+        "12_parking_and_shuttle_notice-p1-01",
+        "12_parking_and_shuttle_notice-p2-01"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.0328
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p2-01",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 2,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.0292
+        },
+        {
+          "chunk_id": "12_parking_and_shuttle_notice-p1-02",
+          "source": "12_parking_and_shuttle_notice.pdf",
+          "page": 1,
+          "score": 0.029
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-01",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0289
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "type": "multi_part",
+      "question": "If a student's attendance falls to 70%, can they get condonation, and what fee must they pay? Also, how does excused absence affect the 75% calculation?",
+      "expected_chunk_ids": [
+        "01_attendance_policy-02",
+        "01_attendance_policy-03"
+      ],
+      "expected_sources": [
+        "01_attendance_policy.md"
+      ],
+      "found": [
+        "01_attendance_policy-02",
+        "01_attendance_policy-03"
+      ],
+      "missing": [],
+      "recall_at_k": 1.0,
+      "all_found": true,
+      "first_rank": 1,
+      "top_k_chunks": [
+        {
+          "chunk_id": "01_attendance_policy-03",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "01_attendance_policy-02",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "01_attendance_policy-01",
+          "source": "01_attendance_policy.md",
+          "page": null,
+          "score": 0.0323
+        },
+        {
+          "chunk_id": "09_course_registration_and_withdrawal-03",
+          "source": "09_course_registration_and_withdrawal.md",
+          "page": null,
+          "score": 0.031
+        },
+        {
+          "chunk_id": "05_tuition_fees_and_refunds-02",
+          "source": "05_tuition_fees_and_refunds.md",
+          "page": null,
+          "score": 0.0301
+        }
+      ]
+    }
+  ]
+}
